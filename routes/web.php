@@ -18,7 +18,19 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    Route::view('/new-view', 'myView')->name('myView');
+    Route::view('/roomview', 'Rooms_View')->name('Rooms_View');
+});
+Route::middleware(['auth'])->group(function () {
+    Route::view('/bookingview', 'Booking_View')->name('Booking_View');
+});
+Route::middleware(['auth'])->group(function () {
+    Route::view('/bookinglistview', 'Booking_List_View')->name('Booking_List_View');
+});
+Route::middleware(['auth'])->group(function () {
+    Route::view('/customerview', 'Customer_View')->name('Customer_View');
+});
+Route::middleware(['auth'])->group(function () {
+    Route::view('/paymentview', 'Payment_View')->name('Payment_View');
 });
 
 require __DIR__ . '/auth.php';

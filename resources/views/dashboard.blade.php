@@ -9,10 +9,27 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
-                    {{ __("You're logged in!") }}
-                    <x-primary-button onclick="window.location='{{ route('myView')}}'">
-                    Go to New View
+                    {{ __("You're logged in!") }} <br>
+                    <x-primary-button onclick="window.location='{{ route('Rooms_View') }}'">
+                    Go to Rooms Views
                     </x-primary-button>
+
+                    <x-primary-button onclick="window.location='{{ route('Booking_View') }}'">
+                    Go to Booking Views
+                    </x-primary-button>
+
+                    <x-primary-button onclick="window.location='{{ route('Booking_List_View') }}'">
+                    Go to Booking List Views
+                    </x-primary-button>
+
+                    <x-primary-button onclick="window.location='{{ route('Customer_View') }}'">
+                    Go to Customer Views
+                    </x-primary-button>
+                    
+                    <x-primary-button onclick="window.location='{{ route('Payment_View') }}'">
+                    Go to Payment Views
+                    </x-primary-button>
+
                 </div>
             </div>
         </div>
