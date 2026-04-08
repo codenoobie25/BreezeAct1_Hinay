@@ -16,34 +16,37 @@
                         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                         Booking Form
                         </h2>
-                        <p class="font-semibold text-md">Customer Name:</p>
-                        <x-text-input id="customer_name" class="block mt-1 w-full" type="text" name="customer_name" required autofocus autocomplete="name" />
-                        <div x-data="{ roomType: 'Select room type' }" class="mt-3">
-                            <p class="font-semibold text-md">Room Type:</p>
+                        <form method="POST" action="unknown">
+                            @csrf
+                            <p class="font-semibold text-md">Customer Name:</p>
+                            <x-text-input id="customer_name" class="block mt-1 w-full" type="text" name="customer_name" required autofocus autocomplete="name" />
+                            <div x-data="{ roomType: 'Select room type' }" class="mt-3">
+                                <p class="font-semibold text-md">Room Type:</p>
 
-                            <x-dropdown align="left" width="48">
-                                <x-slot name="trigger">
-                                    <button type="button"
-                                        class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
-                                        <span x-text="roomType"></span>
-                                        <svg class="ms-2 -me-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.118l3.71-3.89a.75.75 0 111.08 1.04l-4.24 4.45a.75.75 0 01-1.08 0l-4.24-4.45a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                                        </svg>
-                                    </button>
-                                </x-slot>
+                                <x-dropdown align="left" width="48">
+                                    <x-slot name="trigger">
+                                        <button type="button"
+                                            class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                                            <span x-text="roomType"></span>
+                                            <svg class="ms-2 -me-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.118l3.71-3.89a.75.75 0 111.08 1.04l-4.24 4.45a.75.75 0 01-1.08 0l-4.24-4.45a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                            </svg>
+                                        </button>
+                                    </x-slot>
 
-                                <x-slot name="content">
-                                    <button type="button" @click="roomType = 'Single'" class="block w-full px-4 py-2 text-start text-sm hover:bg-gray-100">Single</button>
-                                    <button type="button" @click="roomType = 'Double'" class="block w-full px-4 py-2 text-start text-sm hover:bg-gray-100">Double</button>
-                                    <button type="button" @click="roomType = 'Suite'" class="block w-full px-4 py-2 text-start text-sm hover:bg-gray-100">Suite</button>
-                                </x-slot>
-                            </x-dropdown>
-                        </div>
-                        <p>Check-in Date: <x-input-label for="check_in" :value="__('Check-in Date')" /></p>
-                        <p>Check-out Date: <x-input-label for="check_out" :value="__('Check-out Date')" /></p>
-                        <x-primary-button onclick="window.location='{{ route('dashboard') }}'">
-                            Book Now
-                        </x-primary-button>
+                                    <x-slot name="content">
+                                        <button type="button" @click="roomType = 'Single'" class="block w-full px-4 py-2 text-start text-sm hover:bg-gray-100">Single</button>
+                                        <button type="button" @click="roomType = 'Double'" class="block w-full px-4 py-2 text-start text-sm hover:bg-gray-100">Double</button>
+                                        <button type="button" @click="roomType = 'Suite'" class="block w-full px-4 py-2 text-start text-sm hover:bg-gray-100">Suite</button>
+                                    </x-slot>
+                                </x-dropdown>
+                            </div>
+                            <p>Check-in Date: <x-input-label for="check_in" :value="__('Check-in Date')" /></p>
+                            <p>Check-out Date: <x-input-label for="check_out" :value="__('Check-out Date')" /></p>
+                            <x-primary-button onclick="window.location='{{ route('dashboard') }}'">
+                                Book Now
+                            </x-primary-button>
+                        </form>
                     </div>
                 </div> 
             </div>
