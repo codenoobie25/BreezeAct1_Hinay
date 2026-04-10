@@ -18,8 +18,11 @@
                         </h2>
                         <form method="POST" action="unknown">
                             @csrf
-                            <p class="font-semibold text-md">Customer Name:</p>
                             <x-text-input id="customer_name" class="block mt-1 w-full" type="text" name="customer_name" required autofocus autocomplete="name" />
+                            <p class="font-semibold text-md">Customer Email:</p>
+                            <x-text-input id="customer_email" class="block mt-1 w-full" type="email" name="customer_email" required autofocus autocomplete="email" />
+                            <p class="font-semibold text-md">Customer Phone:</p>
+                            <x-text-input id="customer_phone" class="block mt-1 w-full" type="text" name="customer_phone" required autofocus autocomplete="phone" />
                             <div x-data="{ roomType: 'Select room type' }" class="mt-3">
                                 <p class="font-semibold text-md">Room Type:</p>
 
@@ -41,8 +44,10 @@
                                     </x-slot>
                                 </x-dropdown>
                             </div>
-                            <p>Check-in Date: <x-input-label for="check_in" :value="__('Check-in Date')" /></p>
-                            <p>Check-out Date: <x-input-label for="check_out" :value="__('Check-out Date')" /></p>
+                            <p class="font-semibold text-md mt-3">Check-in Date:</p>
+                            <x-text-input id="checkin_date" class="block mt-1 w-full" type="date" name="checkin_date" required />
+                            <p class="font-semibold text-md mt-3">Check-out Date:</p>
+                            <x-text-input id="checkout_date" class="block mt-1 w-full" type="date" name="checkout_date" required /> <br>
                             <x-primary-button onclick="window.location='{{ route('dashboard') }}'">
                                 Book Now
                             </x-primary-button>
